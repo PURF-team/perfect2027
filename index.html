@@ -233,9 +233,9 @@ textarea.field{min-height:130px;resize:vertical}
     if(!n){err.textContent='Please tell us your name.';name.focus();return;}
     if(t.length<3){err.textContent='Tell us a little more first ✦';idea.focus();return;}
     // "category" carries the name too, so names are kept even before the Sheet script is updated
-    // brand is saved in the Name column as "Name (Brand)", so no Sheet script change is needed
+    // "name" keeps "Name (Brand)" for the older Sheet script; the current one uses yourName + brand as separate columns
     var who=b?n+' ('+b+')':n;
-    var data={name:who,brand:b,idea:t,category:who,words:[],email:'',website:$('website').value,page:location.href,ua:navigator.userAgent};
+    var data={name:who,yourName:n,brand:b,idea:t,category:who,words:[],email:'',website:$('website').value,page:location.href,ua:navigator.userAgent};
     sending=true;btn.setAttribute('aria-busy','true');err.textContent='';
     function ok(){sending=false;btn.removeAttribute('aria-busy');name.value='';$('brand').value='';idea.value='';$('len').textContent='0/500';go(4);}
     function fail(){sending=false;btn.removeAttribute('aria-busy');err.textContent='Hmm, that didn’t send. Please try again.';}
