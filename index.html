@@ -86,7 +86,6 @@ textarea.field{min-height:130px;resize:vertical}
   border:1.4px solid rgba(255,255,255,.8);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
 .hp{position:absolute;left:-9999px}
 .s2 .main{justify-content:safe center;padding-top:max(76px,env(safe-area-inset-top))}
-.s2 .strip{min-height:120px}
 
 /* screen 4 thanks */
 .thanks{font:italic 700 clamp(26px,7vw,40px)/1.3 var(--serif);text-align:center;text-shadow:0 2px 20px rgba(75,52,80,.3);max-width:560px}
@@ -96,25 +95,21 @@ textarea.field{min-height:130px;resize:vertical}
 .s4.on .thanks{animation:rise 1s .1s cubic-bezier(.2,.8,.2,1) backwards}
 .again{margin-top:34px;font:italic 400 15px var(--serif);color:#fff;opacity:.85;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 
-/* showreel bottom sheet */
-.pop-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
-  background:rgba(60,40,66,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .5s}
-.pop-wrap.on{opacity:1;visibility:visible;transition:opacity .35s}
-.sheet{position:relative;width:100%;max-width:560px;max-height:94vh;overflow-y:auto;overscroll-behavior:contain;
-  background:rgba(236,226,234,.86);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
-  border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.6);border-bottom:0;
-  padding:12px 20px max(22px,env(safe-area-inset-bottom));box-shadow:0 -20px 60px -20px rgba(40,25,45,.45);
-  transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}
-.pop-wrap.on .sheet{transform:translateY(var(--drag,0px))}
-.sheet.dragging{transition:none}
-.grab{display:block;width:100%;height:26px;border:0;background:none;cursor:grab;position:relative}
-.grab::before{content:"";position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(75,52,80,.35)}
-.sheet h2{font:italic 700 clamp(18px,4.6vw,22px)/1.35 var(--serif);color:var(--plum);text-align:center;margin:2px 44px 16px}
-.sheet video{display:block;width:100%;max-height:calc(94vh - 120px);aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:#2b1f2e}
-.close:focus:not(:focus-visible){outline:none}
-.close{position:absolute;top:30px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(75,52,80,.1);color:var(--plum);
-  cursor:pointer;display:grid;place-items:center}
+/* page 1: artwork, collection line, showreel, floating banner */
+.s1 .main{display:block;padding:0 24px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.intro{min-height:100%;min-height:calc(100svh - 0px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(40px,env(safe-area-inset-top)) 0 120px}
+.moments{margin-top:clamp(34px,7vh,64px);display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;text-decoration:none;
+  font:italic 700 clamp(19px,5vw,24px)/1.3 var(--serif);text-shadow:0 1px 14px rgba(75,52,80,.35);animation:rise 1.2s .7s cubic-bezier(.2,.8,.2,1) backwards}
+.moments small{font-size:.8em}
+.cue{margin-top:16px;width:38px;height:38px;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.reelblock{display:flex;justify-content:center;padding:10px 0 150px}
+.reelblock video{display:block;width:min(100%,460px);aspect-ratio:4/5;object-fit:cover;border-radius:24px;background:#2b1f2e;box-shadow:0 30px 70px -24px rgba(40,25,45,.55)}
+.float{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;width:max-content;max-width:calc(100% - 32px);
+  padding:12px 14px 12px 28px;border-radius:999px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:0 14px 40px -18px rgba(40,25,45,.5)}
+.float .link{font-size:clamp(18px,4.8vw,22px)}
+.lead.first{margin:0 0 26px}
 @media (min-width:900px){
   .strip{min-height:170px}
   .logos img{height:28px}
@@ -127,13 +122,19 @@ textarea.field{min-height:130px;resize:vertical}
 
 <!-- 1 · May each day -->
 <section class="screen s1 on" id="s1" aria-label="Greeting">
-  <div class="main">
-    <h1><img class="hero" src="assets/may-each-day.png" width="1232" height="468" alt="May each. day in 2027 be full of PURFect moments."></h1>
-    <div class="logos"><img src="assets/logo-purf.png" alt="PURF" width="297" height="123"><img src="assets/logo-each.png" alt="each." width="312" height="123"></div>
+  <div class="main" id="s1scroll">
+    <div class="intro">
+      <h1><img class="hero" src="assets/may-each-day.png" width="1232" height="468" alt="May each. day in 2027 be full of PURFect moments."></h1>
+      <div class="logos"><img src="assets/logo-purf.png" alt="PURF" width="297" height="123"><img src="assets/logo-each.png" alt="each." width="312" height="123"></div>
+      <a class="moments" href="#moments" id="toReel">A collection of moments<small>we found perfect from last year.</small>
+        <span class="cue" aria-hidden="true"><svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v15M1 10l6 6 6-6"/></svg></span></a>
+    </div>
+    <div class="reelblock" id="moments">
+      <video id="reelVideo" src="assets/showreel.mp4" poster="assets/showreel-poster.jpg" controls playsinline muted preload="metadata" aria-label="A collection of moments we found perfect from last year"></video>
+    </div>
   </div>
-  <div class="strip">
-    <button class="link" data-go="2" type="button">Make it happen with us!
-      <span class="ico" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h15M10 1l6 6-6 6"/></svg></span></button>
+  <div class="float">
+    <button class="link" data-go="2" type="button">Make it happen with us! <span class="ico" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h15M10 1l6 6-6 6"/></svg></span></button>
   </div>
 </section>
 
@@ -142,23 +143,18 @@ textarea.field{min-height:130px;resize:vertical}
   <button class="back" type="button" data-go="1" aria-label="Back"><svg width="16" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7H2M8 1 2 7l6 6"/></svg></button>
   <div class="main">
     <form id="ideaForm" novalidate>
+      <p class="lead first">Let us help you craft a project that’s perfect for you in 2027.</p>
       <label for="name">Your name:</label>
       <input class="field" id="name" name="name" autocomplete="name" maxlength="80" placeholder="Type your name" required>
       <label for="brand" style="margin-top:22px">Your brand:</label>
       <input class="field" id="brand" name="brand" autocomplete="organization" maxlength="80" placeholder="Type your brand">
-      <p class="lead">Let us help you craft a project that’s perfect for you in 2027.</p>
-      <label for="idea">Share your first idea or anything we can help!</label>
+      <label for="idea" style="margin-top:22px">Share your first idea or anything we can help!</label>
       <textarea class="field" id="idea" name="idea" maxlength="500" placeholder="All ideas are welcome, no matter how small, big, or crazy they are!" required></textarea>
       <div class="meta"><span class="err" id="err" role="alert"></span><span id="len">0/500</span></div>
       <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="link submit" id="send" type="submit">Make it happen with us!
         <span class="ico" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h15M10 1l6 6-6 6"/></svg></span></button>
     </form>
-  </div>
-  <div class="strip">
-    <button class="link pop" id="openReel" type="button">
-      <span class="ico" aria-hidden="true"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.2v11.6a.6.6 0 0 0 .9.5l9.6-5.8a.6.6 0 0 0 0-1L1.9.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></span>
-      <span>A collection of moments<small>we found perfect from last year.</small></span></button>
   </div>
 </section>
 
@@ -173,15 +169,6 @@ textarea.field{min-height:130px;resize:vertical}
   </div>
 </section>
 
-<!-- 3 · Showreel pop-up -->
-<div class="pop-wrap" id="reel" role="dialog" aria-modal="true" aria-labelledby="reelTitle" aria-hidden="true">
-  <div class="sheet" id="sheet">
-    <button class="grab" id="grab" type="button" aria-label="Close"></button>
-    <h2 id="reelTitle">A collection of moments we found perfect from last year.</h2>
-    <video id="reelVideo" src="assets/showreel.mp4" poster="assets/showreel-poster.jpg" controls playsinline preload="none"></video>
-    <button class="close" id="closeReel" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l12 12M13 1 1 13"/></svg></button>
-  </div>
-</div>
 
 <script>
 (function(){
@@ -209,23 +196,12 @@ textarea.field{min-height:130px;resize:vertical}
   document.addEventListener('touchstart',bgPlay,{once:true,passive:true});
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){bgv.removeAttribute('autoplay');bgv.pause();}
 
-  /* showreel pop-up */
-  var reel=$('reel'),vid=$('reelVideo'),opener=null;
-  function openReel(){opener=document.activeElement;reel.classList.add('on');reel.setAttribute('aria-hidden','false');
-    $('closeReel').focus();var p=vid.play();if(p&&p.catch)p.catch(function(){});}
-  function closeReel(){reel.classList.remove('on');reel.setAttribute('aria-hidden','true');vid.pause();if(opener)opener.focus();}
-  $('openReel').addEventListener('click',openReel);
-  $('closeReel').addEventListener('click',closeReel);
-  reel.addEventListener('click',function(e){if(e.target===reel)closeReel()});
-  $('grab').addEventListener('click',closeReel);
-  /* drag the sheet down to close */
-  var sheet=$('sheet'),y0=null,dy=0;
-  function down(e){if(e.target.tagName==='VIDEO')return;y0=e.clientY;dy=0;sheet.classList.add('dragging');}
-  function move(e){if(y0===null)return;dy=Math.max(0,e.clientY-y0);sheet.style.setProperty('--drag',dy+'px');}
-  function up(){if(y0===null)return;y0=null;sheet.classList.remove('dragging');sheet.style.setProperty('--drag','0px');if(dy>90)closeReel();}
-  sheet.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
-  if(location.hash==='#reel'){go(2);setTimeout(openReel,50);}
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&reel.classList.contains('on'))closeReel()});
+  /* page 1: scroll down to the showreel; it plays muted once in view (tap for sound) */
+  var sc=$('s1scroll'),vid=$('reelVideo');
+  $('toReel').addEventListener('click',function(e){e.preventDefault();$('moments').scrollIntoView({behavior:'smooth',block:'center'});});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){
+      if(x.isIntersecting&&x.intersectionRatio>.5){var p=vid.play();if(p&&p.catch)p.catch(function(){});}else if(!x.isIntersecting||x.intersectionRatio<.2)vid.pause();});},{threshold:[0,.2,.5,.8]});io.observe(vid);}
+  if(location.hash==='#moments'||location.hash==='#reel')setTimeout(function(){$('moments').scrollIntoView({block:'center'})},100);
 
   /* form */
   var name=$('name'),idea=$('idea'),err=$('err'),btn=$('send'),sending=false;
