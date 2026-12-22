@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PURF × each. · May each day in 2027 be full of PURFect moments</title>
+<meta name="description" content="May each day in 2027 be full of PURFect moments. Share your first idea for 2027 with PURF.">
+<meta property="og:title" content="May each day in 2027 be full of PURFect moments.">
+<meta property="og:image" content="assets/showreel-poster.jpg">
+<meta name="theme-color" content="#cdbfca">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,400;0,18..144,600;1,18..144,400;1,18..144,800&display=swap" rel="stylesheet">
+<style>
+/* Main font: IvyStyle TW. Uses the copy installed on the viewer's computer, or the web files in assets/fonts/ once added. */
+@font-face{font-family:"IvyStyle TW";font-style:normal;font-weight:400;font-display:swap;src:local("IvyStyle TW"),local("IvyStyleTW-Regular"),url(assets/fonts/ivystyle-tw-regular.woff2) format("woff2")}
+@font-face{font-family:"IvyStyle TW";font-style:italic;font-weight:400;font-display:swap;src:local("IvyStyle TW Italic"),local("IvyStyleTW-Italic"),url(assets/fonts/ivystyle-tw-italic.woff2) format("woff2")}
+@font-face{font-family:"IvyStyle TW";font-style:normal;font-weight:700 900;font-display:swap;src:local("IvyStyle TW Bold"),local("IvyStyleTW-Bold"),url(assets/fonts/ivystyle-tw-bold.woff2) format("woff2")}
+@font-face{font-family:"IvyStyle TW";font-style:italic;font-weight:700 900;font-display:swap;src:local("IvyStyle TW Bold Italic"),local("IvyStyleTW-BoldItalic"),url(assets/fonts/ivystyle-tw-bold-italic.woff2) format("woff2")}
+</style>
+<link rel="preload" as="image" href="assets/may-each-day.png">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --plum:#4b3450;          /* deep tone taken from the artwork shadows */
+  --lilac:#cdbfca;
+  --serif:"IvyStyle TW","Merriweather",Georgia,"Times New Roman",serif;
+  --strip:rgba(255,255,255,.22);
+}
+html,body{height:100%}
+body{font-family:var(--serif);color:#fff;background:var(--lilac);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* film grain, like the artwork */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* soft drifting light, so the background feels alive */
+.bg{position:fixed;inset:0;z-index:0;background:url(assets/bg.jpg) center/cover no-repeat}
+.glow{position:fixed;inset:-20%;pointer-events:none;z-index:0;
+  background:radial-gradient(40% 35% at 30% 35%,rgba(120,90,125,.20),transparent 70%),radial-gradient(35% 30% at 75% 70%,rgba(255,255,255,.35),transparent 70%);
+  animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.06)}}
+
+.screen{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateY(14px);
+  transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s .7s}
+.screen.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 24px 24px;overflow-y:auto}
+.strip{flex:0 0 auto;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:24px 24px max(24px,env(safe-area-inset-bottom));background:var(--strip);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);border-top:1px solid rgba(255,255,255,.35)}
+
+/* links: "next page" and "pop-up" */
+.link{font:italic 800 clamp(20px,5.4vw,26px)/1.3 var(--serif);color:#fff;background:none;border:0;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:12px;text-shadow:0 1px 14px rgba(75,52,80,.35);
+  -webkit-tap-highlight-color:transparent}
+.link .ico{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);display:grid;place-items:center;
+  transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .2s}
+.link:hover .ico{transform:translateX(4px);background:rgba(255,255,255,.18)}
+.link.pop .ico{width:38px;height:38px}
+.link.pop:hover .ico{transform:scale(1.1)}
+.link small{display:block;font-size:.78em}
+.link:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+/* screen 1 */
+.hero{width:min(88vw,600px);height:auto;display:block;filter:drop-shadow(0 2px 18px rgba(75,52,80,.18))}
+.logos{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:clamp(40px,9vh,90px)}
+.logos img{height:24px;width:auto;display:block}
+.s1 .hero{animation:rise 1.2s .15s cubic-bezier(.2,.8,.2,1) backwards}
+.s1 .logos{animation:rise 1.2s .45s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+/* screen 2 form */
+.screen.tint{background:linear-gradient(180deg,rgba(75,52,80,.10),rgba(75,52,80,.22))}
+form{width:min(100%,440px);display:flex;flex-direction:column}
+label,.lead{font:italic 800 clamp(19px,5vw,23px)/1.35 var(--serif);text-shadow:0 1px 14px rgba(75,52,80,.35)}
+.lead{margin:28px 0 22px;font-weight:400;font-style:normal;font-size:clamp(17px,4.4vw,19px);line-height:1.55}
+.field{margin-top:12px;width:100%;border:1px solid rgba(255,255,255,.8);border-radius:16px;background:rgba(255,255,255,.82);
+  color:var(--plum);font:400 17px/1.5 var(--serif);padding:14px 16px;transition:background .2s,box-shadow .2s}
+.field::placeholder{color:#8f7c91;font-style:italic}
+.field:focus{outline:none;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+textarea.field{min-height:130px;resize:vertical}
+.meta{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;min-height:20px;text-shadow:0 1px 8px rgba(75,52,80,.4)}
+.err{font-style:italic}
+.submit{margin-top:22px;align-self:center}
+.submit[aria-busy=true]{opacity:.6;pointer-events:none}
+.submit[aria-busy=true] .ico{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.back{position:absolute;top:max(18px,env(safe-area-inset-top));left:18px;z-index:3;width:42px;height:42px;border-radius:50%;
+  border:1.4px solid rgba(255,255,255,.8);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
+.hp{position:absolute;left:-9999px}
+.s2 .main{justify-content:safe center;padding-top:max(76px,env(safe-area-inset-top))}
+.s2 .strip{min-height:120px}
+
+/* screen 4 thanks */
+.thanks{font:italic 800 clamp(26px,7vw,40px)/1.3 var(--serif);text-align:center;text-shadow:0 2px 20px rgba(75,52,80,.3);max-width:560px}
+.thanks:focus{outline:none}
+.thanks span{display:block;font:400 clamp(18px,4.8vw,22px)/1.5 var(--serif);font-style:normal;margin-top:18px}
+.s4 .strip{background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.s4.on .thanks{animation:rise 1s .1s cubic-bezier(.2,.8,.2,1) backwards}
+.again{margin-top:34px;font:italic 400 15px var(--serif);color:#fff;opacity:.85;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+
+/* showreel bottom sheet */
+.pop-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(60,40,66,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .5s}
+.pop-wrap.on{opacity:1;visibility:visible;transition:opacity .35s}
+.sheet{position:relative;width:100%;max-width:560px;max-height:94vh;overflow-y:auto;overscroll-behavior:contain;
+  background:rgba(236,226,234,.86);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+  border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.6);border-bottom:0;
+  padding:12px 20px max(22px,env(safe-area-inset-bottom));box-shadow:0 -20px 60px -20px rgba(40,25,45,.45);
+  transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}
+.pop-wrap.on .sheet{transform:translateY(var(--drag,0px))}
+.sheet.dragging{transition:none}
+.grab{display:block;width:100%;height:26px;border:0;background:none;cursor:grab;position:relative}
+.grab::before{content:"";position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(75,52,80,.35)}
+.sheet h2{font:italic 800 clamp(18px,4.6vw,22px)/1.35 var(--serif);color:var(--plum);text-align:center;margin:2px 44px 16px}
+.sheet video{display:block;width:100%;max-height:calc(94vh - 120px);aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:#2b1f2e}
+.close:focus:not(:focus-visible){outline:none}
+.close{position:absolute;top:30px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(75,52,80,.1);color:var(--plum);
+  cursor:pointer;display:grid;place-items:center}
+@media (min-width:900px){
+  .strip{min-height:170px}
+  .logos img{height:28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+
+<!-- 1 · May each day -->
+<section class="screen s1 on" id="s1" aria-label="Greeting">
+  <div class="main">
+    <h1><img class="hero" src="assets/may-each-day.png" width="1232" height="468" alt="May each. day in 2027 be full of PURFect moments."></h1>
+    <div class="logos"><img src="assets/logo-purf.png" alt="PURF" width="297" height="123"><img src="assets/logo-each.png" alt="each." width="312" height="123"></div>
+  </div>
+  <div class="strip">
+    <button class="link" data-go="2" type="button">Make it happen with us!
+      <span class="ico" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h15M10 1l6 6-6 6"/></svg></span></button>
+  </div>
+</section>
+
+<!-- 2 · Name + first idea -->
+<section class="screen s2 tint" id="s2" aria-label="Share your first idea">
+  <button class="back" type="button" data-go="1" aria-label="Back"><svg width="16" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7H2M8 1 2 7l6 6"/></svg></button>
+  <div class="main">
+    <form id="ideaForm" novalidate>
+      <label for="name">Your name:</label>
+      <input class="field" id="name" name="name" autocomplete="name" maxlength="80" placeholder="Type your name" required>
+      <label for="brand" style="margin-top:22px">Your brand:</label>
+      <input class="field" id="brand" name="brand" autocomplete="organization" maxlength="80" placeholder="Type your brand">
+      <p class="lead">Let us help you craft a project that’s perfect for you in 2027.</p>
+      <label for="idea">Share your first idea or anything we can help!</label>
+      <textarea class="field" id="idea" name="idea" maxlength="500" placeholder="All ideas are welcome, no matter how small, big, or crazy they are!" required></textarea>
+      <div class="meta"><span class="err" id="err" role="alert"></span><span id="len">0/500</span></div>
+      <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="link submit" id="send" type="submit">Make it happen with us!
+        <span class="ico" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h15M10 1l6 6-6 6"/></svg></span></button>
+    </form>
+  </div>
+  <div class="strip">
+    <button class="link pop" id="openReel" type="button">
+      <span class="ico" aria-hidden="true"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.2v11.6a.6.6 0 0 0 .9.5l9.6-5.8a.6.6 0 0 0 0-1L1.9.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></span>
+      <span>A collection of moments<small>we found perfect from last year.</small></span></button>
+  </div>
+</section>
+
+<!-- 4 · Thank you -->
+<section class="screen s4 tint" id="s4" aria-label="Thank you">
+  <div class="main">
+    <p class="thanks" tabindex="-1" id="thanksMsg">Your idea is well received.<span>We’ll be in touch soon!</span></p>
+    <button class="again" type="button" data-go="1">Back to the start</button>
+  </div>
+  <div class="strip">
+    <div class="logos" style="margin:0"><img src="assets/logo-purf.png" alt="PURF" width="297" height="123"><img src="assets/logo-each.png" alt="each." width="312" height="123"></div>
+  </div>
+</section>
+
+<!-- 3 · Showreel pop-up -->
+<div class="pop-wrap" id="reel" role="dialog" aria-modal="true" aria-labelledby="reelTitle" aria-hidden="true">
+  <div class="sheet" id="sheet">
+    <button class="grab" id="grab" type="button" aria-label="Close"></button>
+    <h2 id="reelTitle">A collection of moments we found perfect from last year.</h2>
+    <video id="reelVideo" src="assets/showreel.mp4" poster="assets/showreel-poster.jpg" controls playsinline preload="none"></video>
+    <button class="close" id="closeReel" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l12 12M13 1 1 13"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ============ SETTINGS ============ */
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbyRYi1JtZPN9HteTDtvCdjW-uq5II3fw4v0EuCq6y4KVBLl2quKRhw8i9qE7HH1908j/exec"; // Apps Script web app (ends in /exec)
+  /* ================================== */
+  var $=function(id){return document.getElementById(id)};
+  var demo=!/^https:\/\/script\.google\.com\//.test(SHEET_URL) || /[?&]demo\b/.test(location.search);
+  var screens={1:$('s1'),2:$('s2'),4:$('s4')};
+
+  function go(n){
+    Object.keys(screens).forEach(function(k){var el=screens[k],on=(+k===n);
+      el.classList.toggle('on',on);el.setAttribute('aria-hidden',!on);if('inert' in el)el.inert=!on;});
+    if(n===4) setTimeout(function(){$('thanksMsg').focus({preventScroll:true})},400);
+  }
+  [].forEach.call(document.querySelectorAll('[data-go]'),function(b){
+    b.addEventListener('click',function(){go(+b.dataset.go)});
+  });
+  var m=location.hash.match(/^#s([124])$/); go(m?+m[1]:1);
+
+  /* showreel pop-up */
+  var reel=$('reel'),vid=$('reelVideo'),opener=null;
+  function openReel(){opener=document.activeElement;reel.classList.add('on');reel.setAttribute('aria-hidden','false');
+    $('closeReel').focus();var p=vid.play();if(p&&p.catch)p.catch(function(){});}
+  function closeReel(){reel.classList.remove('on');reel.setAttribute('aria-hidden','true');vid.pause();if(opener)opener.focus();}
+  $('openReel').addEventListener('click',openReel);
+  $('closeReel').addEventListener('click',closeReel);
+  reel.addEventListener('click',function(e){if(e.target===reel)closeReel()});
+  $('grab').addEventListener('click',closeReel);
+  /* drag the sheet down to close */
+  var sheet=$('sheet'),y0=null,dy=0;
+  function down(e){if(e.target.tagName==='VIDEO')return;y0=e.clientY;dy=0;sheet.classList.add('dragging');}
+  function move(e){if(y0===null)return;dy=Math.max(0,e.clientY-y0);sheet.style.setProperty('--drag',dy+'px');}
+  function up(){if(y0===null)return;y0=null;sheet.classList.remove('dragging');sheet.style.setProperty('--drag','0px');if(dy>90)closeReel();}
+  sheet.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  if(location.hash==='#reel'){go(2);setTimeout(openReel,50);}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&reel.classList.contains('on'))closeReel()});
+
+  /* form */
+  var name=$('name'),idea=$('idea'),err=$('err'),btn=$('send'),sending=false;
+  idea.addEventListener('input',function(){$('len').textContent=idea.value.length+'/500';err.textContent=''});
+  name.addEventListener('input',function(){err.textContent=''});
+  $('ideaForm').addEventListener('submit',function(e){
+    e.preventDefault(); if(sending) return;
+    var n=name.value.trim(), b=$('brand').value.trim(), t=idea.value.trim();
+    if(!n){err.textContent='Please tell us your name.';name.focus();return;}
+    if(t.length<3){err.textContent='Tell us a little more first ✦';idea.focus();return;}
+    // "category" carries the name too, so names are kept even before the Sheet script is updated
+    // brand is saved in the Name column as "Name (Brand)", so no Sheet script change is needed
+    var who=b?n+' ('+b+')':n;
+    var data={name:who,brand:b,idea:t,category:who,words:[],email:'',website:$('website').value,page:location.href,ua:navigator.userAgent};
+    sending=true;btn.setAttribute('aria-busy','true');err.textContent='';
+    function ok(){sending=false;btn.removeAttribute('aria-busy');name.value='';$('brand').value='';idea.value='';$('len').textContent='0/500';go(4);}
+    function fail(){sending=false;btn.removeAttribute('aria-busy');err.textContent='Hmm, that didn’t send. Please try again.';}
+    if(demo){setTimeout(ok,700);return;}
+    var ctrl=window.AbortController?new AbortController():null,timer=setTimeout(function(){ctrl&&ctrl.abort()},15000);
+    fetch(SHEET_URL,{method:'POST',body:JSON.stringify(data),signal:ctrl&&ctrl.signal}) // text/plain: no CORS preflight
+      .then(function(r){return r.json()})
+      .then(function(j){clearTimeout(timer);if(!j||!j.ok)throw new Error(j&&j.error);ok();})
+      .catch(function(){clearTimeout(timer);fail();});
+  });
+})();
+</script>
+</body>
+</html>
