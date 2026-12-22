@@ -8,23 +8,19 @@
 <meta property="og:title" content="May each day in 2027 be full of PURFect moments.">
 <meta property="og:image" content="assets/showreel-poster.jpg">
 <meta name="theme-color" content="#cdbfca">
+<link rel="preload" as="image" href="assets/bg-loop-poster.jpg">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/yhj8uzq.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,400;0,18..144,600;1,18..144,400;1,18..144,800&display=swap" rel="stylesheet">
-<style>
-/* Main font: IvyStyle TW. Uses the copy installed on the viewer's computer, or the web files in assets/fonts/ once added. */
-@font-face{font-family:"IvyStyle TW";font-style:normal;font-weight:400;font-display:swap;src:local("IvyStyle TW"),local("IvyStyleTW-Regular"),url(assets/fonts/ivystyle-tw-regular.woff2) format("woff2")}
-@font-face{font-family:"IvyStyle TW";font-style:italic;font-weight:400;font-display:swap;src:local("IvyStyle TW Italic"),local("IvyStyleTW-Italic"),url(assets/fonts/ivystyle-tw-italic.woff2) format("woff2")}
-@font-face{font-family:"IvyStyle TW";font-style:normal;font-weight:700 900;font-display:swap;src:local("IvyStyle TW Bold"),local("IvyStyleTW-Bold"),url(assets/fonts/ivystyle-tw-bold.woff2) format("woff2")}
-@font-face{font-family:"IvyStyle TW";font-style:italic;font-weight:700 900;font-display:swap;src:local("IvyStyle TW Bold Italic"),local("IvyStyleTW-BoldItalic"),url(assets/fonts/ivystyle-tw-bold-italic.woff2) format("woff2")}
-</style>
 <link rel="preload" as="image" href="assets/may-each-day.png">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --plum:#4b3450;          /* deep tone taken from the artwork shadows */
   --lilac:#cdbfca;
-  --serif:"IvyStyle TW","Merriweather",Georgia,"Times New Roman",serif;
+  --serif:"ivystyle-tw","Merriweather",Georgia,"Times New Roman",serif;
   --strip:rgba(255,255,255,.22);
 }
 html,body{height:100%}
@@ -34,7 +30,8 @@ body{font-family:var(--serif);color:#fff;background:var(--lilac);
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.18;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* soft drifting light, so the background feels alive */
-.bg{position:fixed;inset:0;z-index:0;background:url(assets/bg.jpg) center/cover no-repeat}
+.bg{position:fixed;inset:0;z-index:0;background:url(assets/bg-loop-poster.jpg) center/cover no-repeat;overflow:hidden}
+.bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .glow{position:fixed;inset:-20%;pointer-events:none;z-index:0;
   background:radial-gradient(40% 35% at 30% 35%,rgba(120,90,125,.20),transparent 70%),radial-gradient(35% 30% at 75% 70%,rgba(255,255,255,.35),transparent 70%);
   animation:drift 18s ease-in-out infinite alternate}
@@ -50,7 +47,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);border-top:1px solid rgba(255,255,255,.35)}
 
 /* links: "next page" and "pop-up" */
-.link{font:italic 800 clamp(20px,5.4vw,26px)/1.3 var(--serif);color:#fff;background:none;border:0;cursor:pointer;
+.link{font:italic 700 clamp(20px,5.4vw,26px)/1.3 var(--serif);color:#fff;background:none;border:0;cursor:pointer;
   text-decoration:none;display:inline-flex;align-items:center;gap:12px;text-shadow:0 1px 14px rgba(75,52,80,.35);
   -webkit-tap-highlight-color:transparent}
 .link .ico{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);display:grid;place-items:center;
@@ -72,7 +69,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 /* screen 2 form */
 .screen.tint{background:linear-gradient(180deg,rgba(75,52,80,.10),rgba(75,52,80,.22))}
 form{width:min(100%,440px);display:flex;flex-direction:column}
-label,.lead{font:italic 800 clamp(19px,5vw,23px)/1.35 var(--serif);text-shadow:0 1px 14px rgba(75,52,80,.35)}
+label,.lead{font:italic 700 clamp(19px,5vw,23px)/1.35 var(--serif);text-shadow:0 1px 14px rgba(75,52,80,.35)}
 .lead{margin:28px 0 22px;font-weight:400;font-style:normal;font-size:clamp(17px,4.4vw,19px);line-height:1.55}
 .field{margin-top:12px;width:100%;border:1px solid rgba(255,255,255,.8);border-radius:16px;background:rgba(255,255,255,.82);
   color:var(--plum);font:400 17px/1.5 var(--serif);padding:14px 16px;transition:background .2s,box-shadow .2s}
@@ -92,7 +89,7 @@ textarea.field{min-height:130px;resize:vertical}
 .s2 .strip{min-height:120px}
 
 /* screen 4 thanks */
-.thanks{font:italic 800 clamp(26px,7vw,40px)/1.3 var(--serif);text-align:center;text-shadow:0 2px 20px rgba(75,52,80,.3);max-width:560px}
+.thanks{font:italic 700 clamp(26px,7vw,40px)/1.3 var(--serif);text-align:center;text-shadow:0 2px 20px rgba(75,52,80,.3);max-width:560px}
 .thanks:focus{outline:none}
 .thanks span{display:block;font:400 clamp(18px,4.8vw,22px)/1.5 var(--serif);font-style:normal;margin-top:18px}
 .s4 .strip{background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -113,7 +110,7 @@ textarea.field{min-height:130px;resize:vertical}
 .sheet.dragging{transition:none}
 .grab{display:block;width:100%;height:26px;border:0;background:none;cursor:grab;position:relative}
 .grab::before{content:"";position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(75,52,80,.35)}
-.sheet h2{font:italic 800 clamp(18px,4.6vw,22px)/1.35 var(--serif);color:var(--plum);text-align:center;margin:2px 44px 16px}
+.sheet h2{font:italic 700 clamp(18px,4.6vw,22px)/1.35 var(--serif);color:var(--plum);text-align:center;margin:2px 44px 16px}
 .sheet video{display:block;width:100%;max-height:calc(94vh - 120px);aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:#2b1f2e}
 .close:focus:not(:focus-visible){outline:none}
 .close{position:absolute;top:30px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(75,52,80,.1);color:var(--plum);
@@ -126,7 +123,7 @@ textarea.field{min-height:130px;resize:vertical}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><video id="bgv" src="assets/bg-loop.mp4" poster="assets/bg-loop-poster.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto"></video></div><div class="glow" aria-hidden="true"></div>
 
 <!-- 1 · May each day -->
 <section class="screen s1 on" id="s1" aria-label="Greeting">
@@ -204,6 +201,13 @@ textarea.field{min-height:130px;resize:vertical}
     b.addEventListener('click',function(){go(+b.dataset.go)});
   });
   var m=location.hash.match(/^#s([124])$/); go(m?+m[1]:1);
+
+  /* background loop: keep it playing silently (iOS may pause it) */
+  var bgv=$('bgv');bgv.muted=true;
+  function bgPlay(){var p=bgv.play();if(p&&p.catch)p.catch(function(){});}
+  bgPlay();document.addEventListener('visibilitychange',function(){if(!document.hidden)bgPlay()});
+  document.addEventListener('touchstart',bgPlay,{once:true,passive:true});
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){bgv.removeAttribute('autoplay');bgv.pause();}
 
   /* showreel pop-up */
   var reel=$('reel'),vid=$('reelVideo'),opener=null;
