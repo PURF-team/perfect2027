@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,400;0,18..144,600;1,18..144,400;1,18..144,800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/slogan-base.png">
+<link rel="preload" as="image" href="assets/may-each-day.png">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -62,14 +62,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .hero{width:min(88vw,600px);height:auto;display:block;filter:drop-shadow(0 2px 18px rgba(75,52,80,.18))}
 .logos{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:clamp(40px,9vh,90px)}
 .logos img{height:24px;width:auto;display:block}
-.slogan{position:relative;width:min(88vw,600px)}
-.slogan .hero{width:100%}
-.blink{position:absolute;display:block;height:auto;filter:drop-shadow(0 2px 18px rgba(75,52,80,.18));animation:blink 3.2s ease-in-out infinite}
-.b-each{left:36.53%;top:0;width:29.38%}
-.b-purf{left:0;top:70.51%;width:24.68%;animation-delay:1.6s}
-@keyframes blink{0%,60%,100%{opacity:1}75%{opacity:.4}}
-.s1 .slogan{animation:rise 1.2s .15s cubic-bezier(.2,.8,.2,1) backwards}
-.s1 .hero{}
+.s1 .hero{animation:rise 1.2s .15s cubic-bezier(.2,.8,.2,1) backwards}
 .s1 .logos{animation:rise 1.2s .45s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 
@@ -132,7 +125,7 @@ textarea.field{min-height:130px;resize:vertical}
 <section class="screen s1 on" id="s1" aria-label="Greeting">
   <div class="main" id="s1scroll">
     <div class="intro">
-      <h1 class="slogan" aria-label="May each. day in 2027 be full of PURFect moments."><img class="hero" src="assets/slogan-base.png" width="1232" height="468" alt=""><img class="blink b-each" src="assets/slogan-each.png" alt=""><img class="blink b-purf" src="assets/slogan-purf.png" alt=""></h1>
+      <h1><img class="hero" src="assets/may-each-day.png" width="1232" height="468" alt="May each. day in 2027 be full of PURFect moments."></h1>
       <div class="logos"><img src="assets/logo-purf.png" alt="PURF" width="297" height="123"><img src="assets/logo-each.png" alt="each." width="312" height="123"></div>
     </div>
     <section class="reelblock" id="moments" aria-labelledby="momentsTitle">
