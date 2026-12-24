@@ -6,7 +6,7 @@
 <title>Perfect 2027!</title>
 <meta name="description" content="May each day in 2027 be full of PURFect moments. Share your first idea for 2027 with PURF.">
 <meta property="og:title" content="May each day in 2027 be full of PURFect moments.">
-<meta property="og:image" content="assets/showreel-2026-final-poster.jpg">
+<meta property="og:image" content="assets/showreel-2026-final3-poster.jpg">
 <meta name="theme-color" content="#cdbfca">
 <link rel="preload" as="image" href="assets/bg-loop-poster.jpg">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
@@ -90,6 +90,8 @@ textarea.field{min-height:130px;resize:vertical}
 /* screen 4 thanks */
 .thanks{font:italic 700 clamp(26px,7vw,40px)/1.3 var(--serif);text-align:center;text-shadow:0 2px 20px rgba(75,52,80,.3);max-width:560px}
 .thanks:focus{outline:none}
+.contact{font:400 clamp(16px,4.2vw,18px)/1.4 var(--serif);text-shadow:0 1px 10px rgba(75,52,80,.35)}
+.contact a{color:#fff;font-style:italic;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .thanks span{display:block;font:400 clamp(18px,4.8vw,22px)/1.5 var(--serif);font-style:normal;margin-top:18px}
 .s4 .strip{background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .s4.on .thanks{animation:rise 1s .1s cubic-bezier(.2,.8,.2,1) backwards}
@@ -97,11 +99,11 @@ textarea.field{min-height:130px;resize:vertical}
 
 /* page 1: artwork, collection line, showreel, floating banner */
 .s1 .main{display:block;padding:0 24px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-.intro{min-height:52vh;min-height:52svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:max(40px,env(safe-area-inset-top)) 0 clamp(36px,6vh,56px)}
+.intro{min-height:74vh;min-height:74svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(40px,env(safe-area-inset-top)) 0 40px}
 .cue{position:absolute;left:50%;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1.6px solid rgba(255,255,255,.95);background:rgba(255,255,255,.35);color:#fff;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .cue svg{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
-.reelblock{display:flex;flex-direction:column;align-items:center;position:relative;margin:0 -24px;padding:54px 24px 150px;min-height:48vh;
+.reelblock{display:flex;flex-direction:column;align-items:center;position:relative;margin:0 -24px;padding:44px 24px 150px;min-height:48vh;
   background:rgba(255,255,255,.5);border-top:1.5px solid rgba(255,255,255,.85);animation:rise 1.2s .6s cubic-bezier(.2,.8,.2,1) backwards}
 .reelblock h2{font:italic 700 clamp(20px,5.2vw,26px)/1.3 var(--serif);color:var(--plum);text-align:center;margin-bottom:24px}
 .reelblock h2 small{display:block;font-size:.78em;font-weight:400}
@@ -131,7 +133,7 @@ textarea.field{min-height:130px;resize:vertical}
     <section class="reelblock" id="moments" aria-labelledby="momentsTitle">
       <a class="cue" href="#moments" id="toReel" aria-label="Scroll down to the showreel"><svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1v15M1 10l6 6 6-6"/></svg></a>
       <h2 id="momentsTitle">A collection of moments<small>we found perfect from last year.</small></h2>
-      <video id="reelVideo" src="assets/showreel-2026-final.mp4" poster="assets/showreel-2026-final-poster.jpg" controls playsinline muted preload="metadata" aria-label="PURF each. 2026 showreel"></video>
+      <video id="reelVideo" src="assets/showreel-2026-final3.mp4" poster="assets/showreel-2026-final3-poster.jpg" controls playsinline muted preload="metadata" aria-label="PURF each. 2026 showreel"></video>
     </section>
   </div>
   <div class="float">
@@ -165,7 +167,8 @@ textarea.field{min-height:130px;resize:vertical}
     <p class="thanks" tabindex="-1" id="thanksMsg">Your idea is well received.<span>We’ll be in touch soon!</span></p>
     <button class="again" type="button" data-go="1">Back to the start</button>
   </div>
-  <div class="strip">
+  <div class="strip" style="flex-direction:column;gap:18px">
+    <p class="contact">Contact us: <a href="mailto:work@purf.team">work@purf.team</a></p>
     <div class="logos" style="margin:0"><img src="assets/logo-purf.png" alt="PURF" width="297" height="123"><img src="assets/logo-each.png" alt="each." width="312" height="123"></div>
   </div>
 </section>
