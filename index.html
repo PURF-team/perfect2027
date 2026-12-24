@@ -103,8 +103,12 @@ textarea.field{min-height:130px;resize:vertical}
 .moments small{font-size:.8em}
 .cue{margin-top:16px;width:38px;height:38px;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
-.reelblock{display:flex;justify-content:center;padding:10px 0 150px}
-.reelblock video{display:block;width:min(100%,460px);aspect-ratio:4/5;object-fit:cover;border-radius:24px;background:#2b1f2e;box-shadow:0 30px 70px -24px rgba(40,25,45,.55)}
+.reelblock{display:flex;flex-direction:column;align-items:center;margin:0 -24px;padding:48px 24px 150px;
+  background:rgba(255,255,255,.42);border-top:1px solid rgba(255,255,255,.7);border-radius:36px 36px 0 0;
+  -webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);box-shadow:0 -24px 60px -30px rgba(75,52,80,.35)}
+.reelblock h2{font:italic 700 clamp(20px,5.2vw,26px)/1.3 var(--serif);color:var(--plum);text-align:center;margin-bottom:24px}
+.reelblock h2 small{display:block;font-size:.78em;font-weight:400}
+.reelblock video{display:block;height:min(76svh,820px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:#2b1f2e;box-shadow:0 30px 70px -24px rgba(40,25,45,.55)}
 .float{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;width:max-content;max-width:calc(100% - 32px);
   padding:12px 14px 12px 28px;border-radius:999px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.5);
   -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:0 14px 40px -18px rgba(40,25,45,.5)}
@@ -129,9 +133,10 @@ textarea.field{min-height:130px;resize:vertical}
       <a class="moments" href="#moments" id="toReel">A collection of moments<small>we found perfect from last year.</small>
         <span class="cue" aria-hidden="true"><svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v15M1 10l6 6 6-6"/></svg></span></a>
     </div>
-    <div class="reelblock" id="moments">
-      <video id="reelVideo" src="assets/showreel.mp4" poster="assets/showreel-poster.jpg" controls playsinline muted preload="metadata" aria-label="A collection of moments we found perfect from last year"></video>
-    </div>
+    <section class="reelblock" id="moments" aria-labelledby="momentsTitle">
+      <h2 id="momentsTitle">A collection of moments<small>we found perfect from last year.</small></h2>
+      <video id="reelVideo" src="assets/showreel.mp4" poster="assets/showreel-poster.jpg" controls playsinline muted preload="metadata" aria-label="PURF each. 2026 showreel"></video>
+    </section>
   </div>
   <div class="float">
     <button class="link" data-go="2" type="button">Make it happen with us! <span class="ico" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h15M10 1l6 6-6 6"/></svg></span></button>
